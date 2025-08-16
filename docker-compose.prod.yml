@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: email-service-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://admin:password@mongodb:27017/email-service?authSource=admin
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - email-service-network
+
+  mongodb:
+    image: mongo:7.0
+    container_name: email-service-mongodb-prod
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password
+      MONGO_INITDB_DATABASE: email-service
+    volumes:
+      - mongodb_prod_data:/data/db
+    networks:
+      - email-service-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: email-service-redis-prod
+    restart: unless-stopped
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    volumes:
+      - redis_prod_data:/data
+    networks:
+      - email-service-network
+
+volumes:
+  mongodb_prod_data:
+  redis_prod_data:
+
+networks:
+  email-service-network:
+    driver: bridge

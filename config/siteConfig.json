@@ -1,0 +1,10 @@
+{
+  "jwt": {
+    "secretKey": "nur-assignment-api-secret-key"
+  },
+  "db": {
+    "collections": {
+      "emails": "emails"
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+	"info": {
+		"_postman_id": "email-service-api-collection",
+		"name": "Email Service API",
+		"description": "Complete API collection for the NestJS Email Service with queued delivery and comprehensive logging",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "email-service-api"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/",
+					"host": ["{{base_url}}"],
+					"path": [""]
+				},
+				"description": "Check if the email service is running and healthy"
+			},
+			"response": []
+		},
+		{
+			"name": "API Information",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/info",
+					"host": ["{{base_url}}"],
+					"path": ["info"]
+				},
+				"description": "Get information about the email service API"
+			},
+			"response": []
+		},
+		{
+			"name": "Send Email",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"to\": \"recipient@example.com\",\n  \"subject\": \"Test Email from API\",\n  \"body\": \"This is a test email sent via the Email Service API.\\n\\nFeatures:\\n- Queued delivery\\n- Automatic retry\\n- Comprehensive logging\\n- Rate limiting\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/send",
+					"host": ["{{base_url}}"],
+					"path": ["send"]
+				},
+				"description": "Queue an email for delivery. The email will be processed in the background using the queue system."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Email Logs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/logs/email",
+					"host": ["{{base_url}}"],
+					"path": ["logs", "email"]
+				},
+				"description": "Get all email logs with default pagination (page 1, limit 10)"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Email Logs with Pagination",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/logs/email?page=1&limit=5",
+					"host": ["{{base_url}}"],
+					"path": ["logs", "email"],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "limit",
+							"value": "5"
+						}
+					]
+				},
+				"description": "Get email logs with custom pagination (page 1, limit 5)"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Email Logs by Status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/logs/email?status=sent",
+					"host": ["{{base_url}}"],
+					"path": ["logs", "email"],
+					"query": [
+						{
+							"key": "status",
+							"value": "sent"
+						}
+					]
+				},
+				"description": "Get only successfully sent emails"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Email Logs by Date Range",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/logs/email?startDate=2024-01-01&endDate=2024-01-31",
+					"host": ["{{base_url}}"],
+					"path": ["logs", "email"],
+					"query": [
+						{
+							"key": "startDate",
+							"value": "2024-01-01"
+						},
+						{
+							"key": "endDate",
+							"value": "2024-01-31"
+						}
+					]
+				},
+				"description": "Get email logs for a specific date range"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Failed Email Logs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/logs/email?status=failed",
+					"host": ["{{base_url}}"],
+					"path": ["logs", "email"],
+					"query": [
+						{
+							"key": "status",
+							"value": "failed"
+						}
+					]
+				},
+				"description": "Get only failed emails with error details"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Set base URL for the environment",
+					"pm.environment.set('base_url', 'http://localhost:3000');"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
